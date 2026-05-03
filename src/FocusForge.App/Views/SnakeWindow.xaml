@@ -1,0 +1,57 @@
+﻿<Window x:Class="FocusForge.App.Views.SnakeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="RootWindow"
+        Title="Mind Snake"
+        Width="760"
+        Height="640"
+        MinWidth="640"
+        MinHeight="560"
+        Icon="pack://application:,,,/FocusForge.App;component/Assets/FocusForge.ico"
+        Style="{StaticResource AppWindowStyle}"
+        KeyDown="Window_KeyDown">
+    <Grid Background="{DynamicResource BackgroundBrush}" Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,14">
+            <Image DockPanel.Dock="Right" Source="pack://application:,,,/FocusForge.App;component/Assets/snake.png" Width="220" Height="110" Stretch="UniformToFill"/>
+            <StackPanel>
+                <TextBlock Text="Mind Snake" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                <TextBlock Text="{Binding ElementName=RootWindow, Path=StatusText}" Style="{StaticResource SecondaryTextStyle}"/>
+                <TextBlock Text="Walls wrap. Only your own tail ends the run." Style="{StaticResource SecondaryTextStyle}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1"
+                Background="#121820"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12">
+            <Canvas x:Name="GameCanvas"
+                    Width="560"
+                    Height="400"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Focusable="True"/>
+        </Border>
+
+        <DockPanel Grid.Row="2" Margin="0,14,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Pause" Style="{StaticResource SecondaryButtonStyle}" Click="Pause_Click" Margin="0,0,8,0"/>
+                <Button Content="Restart" Style="{StaticResource PrimaryButtonStyle}" Click="Restart_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Score: " Style="{StaticResource BodyTextStyle}"/>
+                <TextBlock Text="{Binding ElementName=RootWindow, Path=Score}" Style="{StaticResource BodyTextStyle}"/>
+                <TextBlock Text="   Best: " Style="{StaticResource BodyTextStyle}"/>
+                <TextBlock Text="{Binding ElementName=RootWindow, Path=BestScore}" Style="{StaticResource BodyTextStyle}"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
+

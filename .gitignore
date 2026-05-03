@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+
+# Visual Studio / Rider / VS Code local state
+.vs/
+.idea/
+.vscode/
+
+# User-local files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# OS metadata
+Thumbs.db
+Desktop.ini

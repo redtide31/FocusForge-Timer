@@ -1,0 +1,63 @@
+﻿<UserControl x:Class="FocusForge.App.Views.TimerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Style="{StaticResource ModernScrollViewerStyle}">
+        <StackPanel Margin="28">
+            <Image Source="pack://application:,,,/FocusForge.App;component/Assets/timer.png" Height="150" Stretch="UniformToFill" Margin="0,0,0,18"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="Custom Timer" Style="{StaticResource SubHeaderStyle}"/>
+                    <TextBlock Text="{Binding RemainingDisplay}" Style="{StaticResource TimerDisplayStyle}"/>
+                    <ProgressBar Value="{Binding Progress}" Maximum="1" Height="8" Margin="0,6,0,18" Style="{StaticResource AppProgressBarStyle}"/>
+                    <TextBlock Text="{Binding State}" HorizontalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,0,18"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="Name" Style="{StaticResource SecondaryTextStyle}"/>
+                            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                            <TextBlock Text="Duration" Style="{StaticResource SecondaryTextStyle}"/>
+                            <TextBox Text="{Binding DurationInput, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Notes" Style="{StaticResource SecondaryTextStyle}" Margin="0,12,0,0"/>
+                    <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}" MinHeight="70" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    <CheckBox Content="Send webhook on completion" IsChecked="{Binding WebhookEnabled}" Style="{StaticResource ToggleSwitchStyle}" Margin="0,12,0,0"/>
+
+                    <WrapPanel Margin="0,18,0,0">
+                        <Button Content="Start" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Pause" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding PauseCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Resume" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ResumeCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Reset" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ResetCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Stop" Style="{StaticResource DangerButtonStyle}" Command="{Binding StopCommand}" Margin="0,0,8,8"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Bottom" Content="Save Preset" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SavePresetCommand}" Margin="0,14,0,0"/>
+                    <StackPanel>
+                        <TextBlock Text="Presets" Style="{StaticResource SubHeaderStyle}"/>
+                        <ListBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}" DisplayMemberPath="Name" MinHeight="300" Style="{StaticResource AppListBoxStyle}"/>
+                        <Button Content="Delete Selected" Style="{StaticResource DangerButtonStyle}" Command="{Binding DeletePresetCommand}" CommandParameter="{Binding SelectedPreset}" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

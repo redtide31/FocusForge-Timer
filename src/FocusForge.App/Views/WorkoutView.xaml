@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="FocusForge.App.Views.WorkoutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Style="{StaticResource ModernScrollViewerStyle}">
+        <StackPanel Margin="28">
+            <Image Source="pack://application:,,,/FocusForge.App;component/Assets/workout.png" Height="150" Stretch="UniformToFill" Margin="0,0,0,18"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="390"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                <StackPanel>
+                    <Border Style="{StaticResource PhaseIndicatorStyle}">
+                        <TextBlock Text="{Binding PhaseLabel}" Style="{StaticResource PhaseIndicatorTextStyle}"/>
+                    </Border>
+                    <TextBlock Text="{Binding RemainingDisplay}" Style="{StaticResource TimerDisplayStyle}"/>
+                    <UniformGrid Columns="3" Margin="0,8,0,18">
+                        <TextBlock Text="{Binding CurrentSet, StringFormat=Set {0}}" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding CurrentRound, StringFormat=Round {0}}" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding CurrentRep, StringFormat=Rep {0}}" Style="{StaticResource BodyTextStyle}" HorizontalAlignment="Center"/>
+                    </UniformGrid>
+                    <WrapPanel HorizontalAlignment="Center">
+                        <Button Content="Start" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Pause" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding PauseCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Resume" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ResumeCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Skip" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SkipCommand}" Margin="0,0,8,8"/>
+                        <Button Content="Reset" Style="{StaticResource DangerButtonStyle}" Command="{Binding ResetCommand}" Margin="0,0,8,8"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Workout Setup" Style="{StaticResource SubHeaderStyle}"/>
+                    <ComboBox x:Name="WorkoutTypeCombo" SelectedItem="{Binding SelectedWorkoutType}" Style="{StaticResource AppComboBoxStyle}"/>
+                    <TextBlock Text="Tabata preset" Style="{StaticResource SecondaryTextStyle}" Margin="0,12,0,0"/>
+                    <ComboBox ItemsSource="{Binding TabataPresets}" SelectedItem="{Binding SelectedPreset}" DisplayMemberPath="Name" Style="{StaticResource AppComboBoxStyle}"/>
+                    <TextBlock Text="Tempo preset" Style="{StaticResource SecondaryTextStyle}" Margin="0,12,0,0"/>
+                    <ComboBox ItemsSource="{Binding TempoPresets}" SelectedItem="{Binding SelectedPreset}" DisplayMemberPath="Name" Style="{StaticResource AppComboBoxStyle}"/>
+
+                    <TabControl Margin="0,16,0,0">
+                        <TabItem Header="Tabata">
+                            <UniformGrid Columns="2" Margin="0,12,0,0">
+                                <StackPanel Margin="0,0,8,8"><TextBlock Text="Warmup sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Warmup, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="8,0,0,8"><TextBlock Text="Work sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Work, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="0,0,8,8"><TextBlock Text="Rest sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Rest, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="8,0,0,8"><TextBlock Text="Rounds" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Rounds, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="0,0,8,8"><TextBlock Text="Sets" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Sets, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="8,0,0,8"><TextBlock Text="Set rest sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding SetRest, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                <StackPanel Margin="0,0,8,8"><TextBlock Text="Cooldown sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Cooldown, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                            </UniformGrid>
+                        </TabItem>
+                        <TabItem Header="Tempo">
+                            <StackPanel Margin="0,12,0,0">
+                                <TextBlock Text="Exercise" Style="{StaticResource SecondaryTextStyle}"/>
+                                <TextBox Text="{Binding ExerciseName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}" Margin="0,0,0,8"/>
+                                <UniformGrid Columns="2">
+                                    <StackPanel Margin="0,0,8,8"><TextBlock Text="Eccentric" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding EccentricSec, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="8,0,0,8"><TextBlock Text="Bottom pause" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding PauseBottomSec, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="0,0,8,8"><TextBlock Text="Concentric" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding ConcentricSec, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="8,0,0,8"><TextBlock Text="Top pause" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding PauseTopSec, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="0,0,8,8"><TextBlock Text="Reps" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding Reps, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="8,0,0,8"><TextBlock Text="Sets" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding TempoSets, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                    <StackPanel Margin="0,0,8,8"><TextBlock Text="Rest sec" Style="{StaticResource SecondaryTextStyle}"/><TextBox Text="{Binding TempoRest, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource AppTextBoxStyle}"/></StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </TabItem>
+                    </TabControl>
+                    <Button Content="Save Preset" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SavePresetCommand}" Margin="0,14,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
